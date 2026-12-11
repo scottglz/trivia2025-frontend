@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import Button from './components/button';
 import TextInput from './components/textinput';
 import { useSendLoginEmailRequestMutation } from './datahooks';
+import { API_URL } from './apiurl';
 
 export function SigninView() {
    const [email, setEmail] = useState('');
@@ -30,7 +31,8 @@ export function SigninView() {
       const submitting = sendEmailMutation.isLoading;
       const hasError = sendEmailMutation.isError;
       const location = window.location;
-      const baseUrl = location.protocol + '//' + location.hostname + (location.port ? ':' + location.port : '');
+      // Slack sends the user back to the API, which sets the login cookie on its own host.
+      const baseUrl = API_URL || (location.protocol + '//' + location.hostname + (location.port ? ':' + location.port : ''));
       const redirectUrl = baseUrl + '/api/slackredirect';
       const slackUrl = "https://slack.com/oauth/authorize?scope=identity.basic,identity.email,identity.avatar&client_id=456894231392.459012826326&&team=TDESA6TBJ&redirect_uri="  + encodeURIComponent(redirectUrl) + '&state=' + encodeURIComponent(baseUrl);
       return <div className="text-center"><div className="inline-flex flex-col gap-2 items-center p-4 bg-green-200 light-area rounded-xl max-w-full">

@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from 'react-query';
 import { ReactQueryDevtools } from 'react-query/devtools'
 import { BrowserRouter } from 'react-router';
 import { updateCacheQuestion } from './datahooks';
+import { apiUrl } from './apiurl';
 
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
      </StrictMode>
   );
 
-  const sse = new EventSource('/api/sse');
+  const sse = new EventSource(apiUrl('/api/sse'), { withCredentials: true });
   sse.addEventListener('message', ({ data }) => {
      const question = JSON.parse(data);
      updateCacheQuestion(queryClient, question);

@@ -1,7 +1,8 @@
 import { EditAnswerData, EditGradeData, GetQuestionsData, QuestionWire, SendLoginEmailRequestData, SubmitGradesData, SubmitGuessData } from '@scottglz/trivia2025-shared';
 import { userFull } from '@scottglz/trivia2025-shared';
 import axios, { AxiosInstance } from 'axios';
-export const ajax = axios.create();
+import { API_URL } from './apiurl';
+export const ajax = axios.create({ baseURL: API_URL || undefined, withCredentials: true });
 
 let authenticationFailureHandler: (() => void) | null  = null;
 
