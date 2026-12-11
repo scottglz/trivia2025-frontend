@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
       server: {
          proxy: {
             '/api': {
-               target: env.API_PROXY_TARGET || 'https://trivia.thatpagethere.com',
+               target: env.API_PROXY_TARGET || 'https://api.trivia.thatpagethere.com',
                changeOrigin: true,
                // The backend refuses POST/PUT from browser origins other than the frontend's, so
                // don't forward localhost's Origin header.

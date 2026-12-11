@@ -38,7 +38,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Development Notes
 
-- Vite proxies `/api` requests to `https://trivia.thatpagethere.com` by default; set `API_PROXY_TARGET` to proxy elsewhere (e.g. a staging backend)
+- Vite proxies `/api` requests to the production API, `https://api.trivia.thatpagethere.com`, by default; set `API_PROXY_TARGET` to proxy elsewhere (e.g. a staging backend)
 - `VITE_API_URL` (build time) is the API's origin when it is served from a different host than the frontend; empty means same origin. All API, SSE and Slack-redirect URLs go through `src/apiurl.ts`
 - Dark theme uses green-950 background; light-area class for content sections
 - Custom Tailwind utilities: `w-stream` (800px), `dark-area`, `light-area`
