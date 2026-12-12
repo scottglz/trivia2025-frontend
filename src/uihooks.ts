@@ -7,6 +7,6 @@ export function useDocumentMouseDown(callback: (ev: MouseEvent) => void) {
    });
 }
 
-export function isMouseEventInElementRef(ev: MouseEvent, ref: RefObject<HTMLElement>) {
+export function isMouseEventInElementRef(ev: MouseEvent, ref: RefObject<HTMLElement | null>) {
    return ref.current && ev.target && ref.current.contains(ev.target as HTMLElement);
 }
