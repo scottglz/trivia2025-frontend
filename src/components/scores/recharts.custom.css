@@ -9,3 +9,6 @@
 .recharts-cartesian-axis { 
     font-size: 11pt!important;
 }
+.recharts-tooltip-label {
+   color: #444;
+}
