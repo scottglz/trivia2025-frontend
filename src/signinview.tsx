@@ -28,7 +28,7 @@ export function SigninView() {
    }
 
    if (!sendEmailMutation.isSuccess) {
-      const submitting = sendEmailMutation.isLoading;
+      const submitting = sendEmailMutation.isPending;
       const hasError = sendEmailMutation.isError;
       const location = window.location;
       // Slack sends the user back to the API, which sets the login cookie on its own host.

@@ -24,7 +24,7 @@ export function VacationView(props: { user: userFull}) {
             <div className="flex flex-col gap-8 items-center">
                <h1 className="text-2xl my-2">You're on Vacation.</h1>
                <p>Looks like you've been taking a break. Ready to come back?</p>
-               <Button disabled={!!mutation.isLoading} onClick={onClickEndVacation}>Yeah Baby, I'm back!</Button>
+               <Button disabled={!!mutation.isPending} onClick={onClickEndVacation}>Yeah Baby, I'm back!</Button>
             </div>
          );
    }

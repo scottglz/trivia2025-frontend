@@ -26,8 +26,8 @@ function ServerErrorSection() {
 }
 
 function SignInSection() {
-   const { data: activeUser, isLoading, isError } = useWhoAmI();
-   return activeUser || isLoading || isError ? null : <SigninView />;
+   const { data: activeUser, isPending, isError } = useWhoAmI();
+   return activeUser || isPending || isError ? null : <SigninView />;
 } 
 
 function VacationSection() {
@@ -39,8 +39,8 @@ function VacationSection() {
 }
 
 function QuestionsToAnswerSection() {
-   const { data: questions, isLoading } = useUnansweredQuestions();
-   if (isLoading) {
+   const { data: questions, isPending } = useUnansweredQuestions();
+   if (isPending) {
       return <UnansweredQuestion.Skeleton />;
    }
    return questions ? <>{ questions.map(question => <UnansweredQuestion key={question.id} question={question} />)}</> : null;
@@ -60,9 +60,9 @@ function QuestionsToGradeSection() {
 }
 
 function RecentQuestionsSection() {
-   const { data: questions, isLoading: isLoadingQuestions } = useRecentQuestions();
-   const { data: users, isLoading: isLoadingUsers } = useUsers();
-   const { data: activeUser, isLoading: isLoadingWhoAmI } = useWhoAmI();
+   const { data: questions, isPending: isLoadingQuestions } = useRecentQuestions();
+   const { data: users, isPending: isLoadingUsers } = useUsers();
+   const { data: activeUser, isPending: isLoadingWhoAmI } = useWhoAmI();
    if (isLoadingQuestions || isLoadingUsers || isLoadingWhoAmI) {
       return (
          <>

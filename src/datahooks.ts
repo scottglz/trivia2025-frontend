@@ -12,7 +12,7 @@ import {
    daysAgo,
    today 
 } from '@scottglz/trivia2025-shared';
-import { QueryClient, useMutation, useQuery, useQueryClient } from 'react-query';
+import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { dao } from './ajax';
 import { questionPlus, guessesMap } from './types/question';
 import { getScoreCategories } from './scorecategories';
@@ -22,7 +22,7 @@ import * as immer from 'immer';
 const FIVE_MINUTES = 1000 * 60 * 5;
 
 interface MyQueryResult<DataType> {
-   isLoading: boolean,
+   isPending: boolean,
    isError: boolean,
    data?: DataType
 }
@@ -31,20 +31,20 @@ function joinQueryResults<Type1, Type2, OutputType>(results: [MyQueryResult<Type
 function joinQueryResults<Type1, Type2, Type3, OutputType>(results: [MyQueryResult<Type1>, MyQueryResult<Type2>, MyQueryResult<Type3>], mapData: (data1: Type1, data2: Type2, data3: Type3) => OutputType ) : MyQueryResult<OutputType>
 function joinQueryResults(results: MyQueryResult<unknown>[], mapData: (...args: unknown[]) => unknown) : MyQueryResult<unknown> {
    return {
-      isLoading: results.some(result => result.isLoading),
+      isPending: results.some(result => result.isPending),
       isError: results.some(result => result.isError),
       data: results.every(result => result.data !== undefined) ? mapData(...results.map(result => result.data)) : undefined
    };
 }
 
 export function useWhoAmI() {
-   return useQuery(['whoami'], () => dao.getWhoAmI(), { staleTime: Infinity});
+   return useQuery({ queryKey: ['whoami'], queryFn: () => dao.getWhoAmI(), staleTime: Infinity });
 }
 
 export function useUsers(): MyQueryResult<userFull[]>
 export function useUsers<T>(select: (users:userFull[]) => T): MyQueryResult<T>
 export function useUsers<T>(select?: (users:userFull[]) => T): MyQueryResult<T> {
-   return useQuery(['users'], () => dao.getUsers(), { select: select, staleTime: Infinity});
+   return useQuery({ queryKey: ['users'], queryFn: () => dao.getUsers(), select, staleTime: Infinity });
 }
 
 export function useUsersMap() {
@@ -85,7 +85,7 @@ export function useActiveUsers(year: number) {
 }
 
 export function useQuestions(earliestDay: string, latestDay: string): MyQueryResult<QuestionWire[]> {
-   return useQuery(['questions', earliestDay, latestDay], () => dao.getQuestions({earliestDay, latestDay}), { staleTime: FIVE_MINUTES }); 
+   return useQuery({ queryKey: ['questions', earliestDay, latestDay], queryFn: () => dao.getQuestions({earliestDay, latestDay}), staleTime: FIVE_MINUTES });
 }
 
 function userGraded(guessesMap: guessesMap, user: userFull) {
@@ -183,7 +183,7 @@ export function useRecentQuestions() {
 }
 
 export function updateCacheQuestion(queryClient: QueryClient, question: QuestionWire) {
-   queryClient.setQueriesData<QuestionWire[]>('questions', function(data) {
+   queryClient.setQueriesData<QuestionWire[]>({ queryKey: ['questions'] }, function(data) {
       if (!data) {
          return [];
       }
@@ -198,21 +198,25 @@ export function updateCacheQuestion(queryClient: QueryClient, question: Question
 
 
 export function useSendLoginEmailRequestMutation() {
-   return useMutation<void, RestErrorError, SendLoginEmailRequestData>((vars: SendLoginEmailRequestData) => dao.sendLoginEmailRequest(vars));
+   return useMutation<void, RestErrorError, SendLoginEmailRequestData>({
+      mutationFn: (vars: SendLoginEmailRequestData) => dao.sendLoginEmailRequest(vars)
+   });
 }
 
 export function useLogoutMutation() {
    const queryClient = useQueryClient();
-   return useMutation(() => dao.logout(), {
+   return useMutation({
+      mutationFn: () => dao.logout(),
       onSuccess: function() {
-         queryClient.setQueryData('whoami', false);
+         queryClient.setQueryData(['whoami'], false);
       }
    });  
 }
 
 export function useGuessMutation() {
    const queryClient = useQueryClient();
-   return useMutation((vars: SubmitGuessData) => dao.submitGuess(vars), {
+   return useMutation({
+      mutationFn: (vars: SubmitGuessData) => dao.submitGuess(vars),
       onSuccess: function(updatedQuestion) {
          updateCacheQuestion(queryClient, updatedQuestion);
       }
@@ -221,7 +225,8 @@ export function useGuessMutation() {
 
 export function useGradeMutation() {
    const queryClient = useQueryClient();
-   return useMutation((vars: SubmitGradesData) => dao.submitGrades(vars), {
+   return useMutation({
+      mutationFn: (vars: SubmitGradesData) => dao.submitGrades(vars),
       onSuccess: function(updatedQuestion) {
          updateCacheQuestion(queryClient, updatedQuestion);
       }
@@ -230,7 +235,8 @@ export function useGradeMutation() {
 
 export function useEditAnswerMutation() {
    const queryClient = useQueryClient();
-   return useMutation((vars: EditAnswerData) => dao.editAnswer(vars), {
+   return useMutation({
+      mutationFn: (vars: EditAnswerData) => dao.editAnswer(vars),
       onSuccess: function(updatedQuestion) {
          updateCacheQuestion(queryClient, updatedQuestion);
       }
@@ -239,7 +245,8 @@ export function useEditAnswerMutation() {
 
 export function useEditGradeMutation() {
    const queryClient = useQueryClient();
-   return useMutation((vars: EditGradeData) => dao.editGrade(vars), {
+   return useMutation({
+      mutationFn: (vars: EditGradeData) => dao.editGrade(vars),
       onSuccess: function(updatedQuestion) {
          updateCacheQuestion(queryClient, updatedQuestion);
       }
@@ -248,9 +255,10 @@ export function useEditGradeMutation() {
 
 export function useEndVacationMutation() {
    const queryClient = useQueryClient();
-   return useMutation(() => dao.submitEndVacation(), {
+   return useMutation({
+      mutationFn: () => dao.submitEndVacation(),
       onSuccess: function() {
-         queryClient.invalidateQueries(['users']);
+         queryClient.invalidateQueries({ queryKey: ['users'] });
       }
    });
 }

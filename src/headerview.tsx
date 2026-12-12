@@ -38,7 +38,7 @@ function UserControls() {
    const [isPopupUp, setPopupUp] = useState(false);
    const whoAmIQuery = useWhoAmI();
    
-   if (whoAmIQuery.isLoading) {
+   if (whoAmIQuery.isPending) {
       return <span>...</span>;
    }
 

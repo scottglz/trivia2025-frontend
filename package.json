@@ -12,19 +12,20 @@
   "dependencies": {
     "@scottglz/trivia2025-shared": "^1.0.10",
     "@tailwindcss/vite": "^4.0.9",
+    "@tanstack/react-query": "^5.108.5",
     "axios": "^1.7.9",
     "classnames": "^2.5.1",
     "immer": "^10.1.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-icons": "^5.5.0",
-    "react-query": "^3.39.3",
     "react-router": "^7.2.0",
     "recharts": "^2.15.1",
     "tailwindcss": "^4.0.9"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@tanstack/react-query-devtools": "^5.108.5",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",

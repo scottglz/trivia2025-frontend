@@ -11,7 +11,7 @@ export function UnansweredQuestion(props: {question: questionPlus})
 {
    const { question } = props;
    const [guess, setGuess] = useState('');
-   const { mutate: save, isLoading: saving, isError, error } = useGuessMutation();
+   const { mutate: save, isPending: saving, isError, error } = useGuessMutation();
    
    
    function onChangeInput(ev: React.ChangeEvent<HTMLInputElement>) {

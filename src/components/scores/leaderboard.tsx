@@ -14,9 +14,9 @@ export function Leaderboard(props: {
    year: number
 }) {
    const { year } = props;
-   const { data: scoresData, isLoading: isLoadingScores } = useScoresData(year);
-   const { data: questionsArray, isLoading: isLoadingQuestions } = useQuestionsPlus(year + '-01-01', year + '-12-31');
-   const { data: activeUsers, isLoading: isLoadingUsers } = useActiveUsers(year);
+   const { data: scoresData, isPending: isLoadingScores } = useScoresData(year);
+   const { data: questionsArray, isPending: isLoadingQuestions } = useQuestionsPlus(year + '-01-01', year + '-12-31');
+   const { data: activeUsers, isPending: isLoadingUsers } = useActiveUsers(year);
 
    if (isLoadingScores || isLoadingUsers || isLoadingQuestions) {
       return (

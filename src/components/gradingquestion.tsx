@@ -35,7 +35,7 @@ export function GradingQuestion(props: gradingQuestionProps) {
    const { question } = props;
    const [answer, setAnswer] = useState('');
    const [gradesByUserId, setGradesByUserId] = useState({} as Record<number, boolean>);
-   const  { mutate: save, isLoading: saving, isError, error } = useGradeMutation();
+   const  { mutate: save, isPending: saving, isError, error } = useGradeMutation();
    const guesses = Object.values(question.guessesMap);
 
    function onEditInput(ev: ChangeEvent<HTMLInputElement>) {

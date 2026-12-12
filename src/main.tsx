@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { AppView } from './appview';
 import { setAuthenticationFailureHandler} from './ajax';
-import { QueryClient, QueryClientProvider } from 'react-query';
-import { ReactQueryDevtools } from 'react-query/devtools'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { BrowserRouter } from 'react-router';
 import { updateCacheQuestion } from './datahooks';
 import { apiUrl } from './apiurl';
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const queryClient = new QueryClient();
 
   setAuthenticationFailureHandler(function() {
-     queryClient.setQueryData('whoami', false);
+     queryClient.setQueryData(['whoami'], false);
    // TODO  page.redirect('/');
   });
   const rootElement = document.getElementById('root');
